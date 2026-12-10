@@ -1,0 +1,6 @@
+override_id,task,name,overrides
+train_100,har,train,"max_epochs=100"
+train_100_no,har,train_without_early_stopping,"max_epochs=100"
+train_300_no,har,train_without_early_stopping,"max_epochs=300"
+train_300_knn_gan,har,train_with_embeddings_eval,"max_epochs=300"
+train_100_knn_tfc,har,train_with_embeddings_eval_tfc,"max_epochs=100"

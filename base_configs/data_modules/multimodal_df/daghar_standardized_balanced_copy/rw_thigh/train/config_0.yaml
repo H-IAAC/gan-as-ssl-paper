@@ -1,0 +1,7 @@
+class_path: minerva.data.data_modules.har.MultiModalHARSeriesDataModule
+init_args:
+  data_path: "../../standardized_view/RealWorld_thigh/"
+  feature_prefixes: ["accel-x", "accel-y", "accel-z", "gyro-x", "gyro-y", "gyro-z"]
+  label: "standard activity code"
+  features_as_channels: True
+  cast_to: "float32"

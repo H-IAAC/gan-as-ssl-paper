@@ -1,0 +1,26 @@
+class_path: gan_ssl_models.gans.GAN
+init_args:
+  generator: 
+    class_path: gan_ssl_models.gans.TTSGAN_Generator
+    init_args:
+      channels: 6
+      seq_len: 60
+  discriminator:
+    class_path: gan_ssl_models.gans.TTSGAN_Discriminator
+    init_args:
+      channels: 6
+      seq_len: 60
+  loss_gen:
+    class_path: torch.nn.MSELoss
+  loss_dis:
+    class_path: torch.nn.MSELoss
+  generator_lr: 0.0001
+  discriminator_lr: 0.0003
+  generator_weight: 1
+  discriminator_weight: 1
+  beta1: 0.9
+  beta2: 0.999
+  assimetrical_percentage: 1.0 
+  toggle: False
+  clip_grad: 5.0
+  

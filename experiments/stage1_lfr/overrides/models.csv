@@ -1,0 +1,3 @@
+override_id,config,name,overrides
+full_finetune,finetune,*,"freeze_backbone=False"
+freeze,finetune,*,"freeze_backbone=True"

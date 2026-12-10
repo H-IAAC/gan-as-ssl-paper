@@ -1,0 +1,24 @@
+class_path: minerva.models.ssl.tfc.TFC_Model
+init_args:
+  backbone:
+    class_path: minerva.models.nets.tfc.TFC_Backbone
+    init_args:
+      TS_length: 60
+      input_channels: 6
+      single_encoding_size: 128
+      time_encoder:
+        class_path: gan_ssl_models.gans.TTSGAN_Encoder
+        init_args:
+          channels: 6
+          seq_len: 60
+      frequency_encoder:
+        class_path: gan_ssl_models.gans.TTSGAN_Encoder
+        init_args:
+          channels: 6
+          seq_len: 60
+  input_channels: 6
+  TS_length: 60
+  batch_size: 64
+  single_encoding_size: 128
+  num_classes: 6
+  pred_head: null

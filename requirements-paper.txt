@@ -1,0 +1,31 @@
+# Versions used to produce the paper results (Python 3.10, CUDA GPU).
+# Minerva itself is installed in editable mode from the public Minerva repository, commit d2fd0d8
+# (tag v0.3.11-beta); see scripts/setup_environment.sh.
+torch==2.6.0
+torchvision==0.21.0
+lightning==2.5.1
+torchmetrics==1.6.3
+jsonargparse[omegaconf]==4.37.0
+numpy==1.23.5
+# Needed by the public Minerva: it imports pkg_resources (removed in setuptools 81) and asks
+# for opencv-python>=4.10.0.84 (newer OpenCV releases require numpy 2).
+setuptools<81
+opencv-python==4.10.0.84
+pandas==2.3.3
+scikit-learn==1.2.0
+scipy==1.15.3
+PyYAML==6.0
+plotly==6.0.1
+matplotlib==3.7.1
+# Experiment runner (benchmarks/, vendored from Minerva-Exps)
+ray[default]==2.51.1
+pandasql==0.7.3
+sqlitedict==2.1.0
+graphviz==0.21
+networkx==2.6.3
+tabulate==0.9.0
+# Extra packages used by the GAN / augmentation code
+tsaug==0.2.1
+torchsummary==1.5.1
+imageio==2.37.2
+numba

@@ -1,0 +1,51 @@
+class_path: minerva.models.nets.base.SimpleSupervisedModel
+init_args:
+  backbone: 
+    class_path: minerva.models.loaders.FromPretrained
+    init_args:
+      model: 
+        class_path: minerva.models.nets.tfc.TFC_Backbone 
+        init_args:
+          TS_length: 60
+          input_channels: 6
+          single_encoding_size: 128
+          time_encoder: 
+            class_path: minerva.models.nets.time_series.cnns.CNN_PF_Backbone
+            init_args:
+              include_middle: True
+              flatten: True
+          frequency_encoder: 
+            class_path: minerva.models.nets.time_series.cnns.CNN_PF_Backbone
+            init_args:
+              include_middle: True
+              flatten: True
+      ckpt_path: null   # (???) It will be overwritten by execution dinamically
+      keys_to_rename: {"backbone.": ""}
+      filter_keys: ["backbone"]
+      error_on_missing_keys: True
+      strict: True
+  fc:
+    class_path: minerva.models.nets.mlp.MLP
+    init_args:
+      layer_sizes: [256, 128, 6]
+  loss_fn: 
+    class_path: torch.nn.CrossEntropyLoss
+  flatten: True
+  train_metrics:
+    accuracy:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        num_classes: 6
+        task: "multiclass"
+  val_metrics:
+    accuracy:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        num_classes: 6
+        task: "multiclass"
+  test_metrics:
+    accuracy:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        num_classes: 6
+        task: "multiclass"

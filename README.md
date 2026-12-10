@@ -78,10 +78,10 @@ All datasets were:
 
 ## Experimental Setup
 
-- Pretraining: 100 epochs  
-- Fine-tuning: 100 epochs  
+- Pretraining: 100 epochs (TFC), 300 (TCGAN/TTSGAN), 600 (LFR), no early stopping  
+- Fine-tuning / supervised: up to 100 epochs, early stopping on val_loss (patience 50)  
 - Optimizer: Adam  
-- Learning rate: 1e-3  
+- Learning rate: 1e-3, constant (fine-tuning / supervised); pretraining uses each method's own LR (see [docs/03_running_experiments.md](docs/03_running_experiments.md))  
 
 Evaluation was performed across:
 
@@ -137,6 +137,81 @@ All results can be explored in the [Results.html](Results.html) file.
 
 - TFC corresponds to the CNNPFF-pretrained model using only the time encoder for fine-tuning; 
 - All models were evaluated under full fine-tuning, with TFC and LFR using the CNNPFF backbone (best in DAGHAR), while GAN-based methods use their native architectures.
+
+---
+
+## Reproducing the results
+
+Everything needed to rerun the experiments is in this folder:
+
+```
+gan-as-ssl-paper/
+├── README.md
+├── Results.html                  interactive figure with every result
+├── docs/
+│   ├── 01_reading_results.md     how to read Results.html (axes, line styles, model names)
+│   ├── 02_environment_setup.md   from an empty machine to a working setup
+│   └── 03_running_experiments.md how the runner works, each experiment, how to run/resume
+├── experiments/                  experiment definitions (CSV), one folder per stage
+│   ├── stage1_lfr/
+│   ├── stage2_tfc_and_gans/
+│   └── stage3_tfc_with_gan_encoders/
+├── base_configs/                 frozen YAML configs (models, data modules, pipelines)
+├── models/                       TCGAN / TTSGAN / LFR code used in the paper (pip package gan_ssl_models)
+├── benchmarks/                   experiment runner (execution_planner.py, submit_it.py), vendored from Minerva-Exps (MIT)
+├── scripts/
+│   ├── setup_environment.sh      clone Minerva, install dependencies, download DAGHAR
+│   ├── make_cpc_daghar_data.py   build the pre-training data (CPC_daghar_data) from DAGHAR
+│   ├── run_experiment.sh         plan + run one experiment CSV (one repetition)
+│   ├── run_all.sh                run the whole paper (3 stages × 5 repetitions)
+│   └── build_results.py          aggregate the metrics and rebuild Results.html
+├── results/                      numbers behind Results.html (merged.json, results_summary.csv)
+├── requirements-paper.txt        exact package versions
+└── figs/
+```
+
+### Step by step (copy and paste)
+
+Requirements: Linux, an NVIDIA GPU with driver installed, Python 3.10, `git`, `curl`, `unzip`.
+The setup creates `Minerva/` and the data **next to** this folder, so
+clone it inside an empty workspace folder:
+
+```bash
+# 1. Get this repository
+mkdir -p ~/gan-ssl-workspace && cd ~/gan-ssl-workspace
+git clone https://github.com/H-IAAC/gan-as-ssl-paper.git
+cd gan-as-ssl-paper
+
+# 2. Python environment and pinned packages
+python3 -m venv ../.venv && source ../.venv/bin/activate
+pip install -r requirements-paper.txt
+
+# 3. Everything else: clones and installs Minerva (public, commit d2fd0d8), installs models/,
+#    downloads DAGHAR from Zenodo and builds CPC_daghar_data (pre-training data)
+bash scripts/setup_environment.sh
+
+# 4. Dry run: plans all runs of the paper, trains nothing.
+#    Expected: [status] {'unknown': N} with N = 1176, 1176, 294, 294, 396, 396
+bash scripts/run_all.sh --dry-run
+
+# 5. GPU smoke test (~1 min): 1 epoch of TCGAN pre-training on UCI
+(source scripts/safe_env.sh && cd benchmarks && python -m minerva.pipelines.lightning_pipeline --seed 46 \
+  --config ../../gan-as-ssl-paper/base_configs/pipelines/har/train_without_early_stopping.yaml \
+  --trainer.max_epochs=1 --trainer.logger.save_dir /tmp/gan_ssl_smoke \
+  --model ../../gan-as-ssl-paper/base_configs/models/train/gan_tcgan.yaml \
+  run --data ../../gan-as-ssl-paper/base_configs/data_modules/rodrigues_2024/daghar_standardized_balanced_copy/uci/train/config_0.yaml)
+```
+
+Then, to run the experiments (results and `Results.html` end up in `../paper_runs/results/`):
+
+```bash
+REPS="0" bash scripts/run_all.sh      # one repetition of everything
+bash scripts/run_all.sh               # all 5 repetitions (several days on one GPU)
+```
+
+Stopping with Ctrl+C and running the same command again resumes where it stopped. Details in
+[docs/02](docs/02_environment_setup.md) (setup) and [docs/03](docs/03_running_experiments.md)
+(each experiment, time, resources, resuming).
 
 ---
 

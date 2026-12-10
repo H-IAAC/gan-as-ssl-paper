@@ -1,0 +1,18 @@
+# Python bytecode and build artifacts (contain local absolute paths)
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local environments and outputs (created next to or inside this folder)
+.venv/
+paper_runs/
+lightning_logs/
+*.ckpt
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+class_path: gan_ssl_models.gans.GAN
+init_args:
+  generator: 
+    class_path: gan_ssl_models.gans.TCGAN_Generator
+    init_args:
+      device: "cuda"
+  discriminator:
+    class_path: gan_ssl_models.gans.TCGAN_Discriminator
+    init_args:
+      device: "cuda"
+  loss_gen:
+    class_path: torch.nn.BCEWithLogitsLoss
+  loss_dis:
+    class_path: torch.nn.BCEWithLogitsLoss
+  assimetrical_percentage: 0.75
+  latent_dim: 100
+  generator_weight: 1
+  discriminator_weight: 1
+  generator_lr: 0.0002
+  discriminator_lr: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  toggle: True

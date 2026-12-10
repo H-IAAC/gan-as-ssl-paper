@@ -1,0 +1,23 @@
+class_path: minerva.models.nets.base.SimpleSupervisedModel
+init_args:
+  backbone: 
+    class_path: gan_ssl_models.gans.TCGAN_Encoder  
+  fc:
+    class_path: minerva.models.nets.mlp.MLP
+    init_args:
+      layer_sizes: [1024, 128, 6]
+  loss_fn: 
+    class_path: torch.nn.CrossEntropyLoss
+  flatten: False
+  train_metrics:
+    accuracy:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        num_classes: 6
+        task: "multiclass"
+  val_metrics:
+    accuracy:
+      class_path: torchmetrics.Accuracy
+      init_args:
+        num_classes: 6
+        task: "multiclass"

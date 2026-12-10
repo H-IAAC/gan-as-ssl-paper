@@ -1,0 +1,9 @@
+class_path: minerva.data.data_modules.har_rodrigues_24.HARDataModuleCPC
+init_args:
+  data_path: "../../CPC_daghar_data/uci"
+  input_size: 6
+  window: 60
+  overlap: 60
+  batch_size: 64
+  label: "standard activity code"
+  use_val_with_train: True

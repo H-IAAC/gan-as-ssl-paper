@@ -1,0 +1,29 @@
+class_path: gan_ssl_models.lfr.LearnFromRandomnessModel
+init_args:
+  backbone:
+    class_path: minerva.models.nets.lfr_har_architectures.HARSCnnEncoder
+    init_args:
+      dim: 2304
+      input_channel: 6
+      inner_conv_output_dim: 1280
+  projectors:
+    class_path: minerva.models.nets.lfr_har_architectures.LFR_HAR_Projector_List
+    init_args:
+      size: 60
+      encoding_size: 2304
+      input_channel: 6
+      middle_dim: 544
+  predictors:
+    class_path: minerva.models.nets.lfr_har_architectures.LFR_HAR_Predictor_List
+    init_args:
+      size: 60
+      encoding_size: 2304
+      middle_dim: 128
+      num_layers: 1
+  num_targets: 6
+  loss_fn: null
+  learning_rate: 3e-4
+  weight_decay: 3e-4
+  flatten: False
+  predictor_training_epochs: 5
+  max_backbone_training_steps: null
